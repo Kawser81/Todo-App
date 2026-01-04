@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Sign In</title>
+    <style>
+        body { background-color: #f8f9fa; padding: 50px; }
+        .form-container { max-width: 400px; margin: auto; background: white; padding: 30px; border-radius: 8px; box-shadow: 0 0 10px rgba(0,0,0,0.1); }
+        input { width: 100%; padding: 10px; margin: 10px 0; border: 1px solid #ddd; border-radius: 4px; box-sizing: border-box; }
+        button { background: #007bff; color: white; padding: 10px; border: none; border-radius: 4px; width: 100%; cursor: pointer; }
+        .error { color: red; margin: 10px 0; }
+    </style>
+</head>
+<body>
+<div class="form-container">
+    <h2>Please sign in</h2>
+
+    <!-- Null-safe form: Only render if loginInfo exists -->
+    <div th:if="${loginInfo != null}">
+        <form th:action="@{/login}" th:object="${loginInfo}" method="post">
+            <label for="username">Username:</label>
+            <input type="text" id="username" th:field="*{username}" autocomplete="username" required />
+
+            <label for="password">Password:</label>
+            <input type="password" id="password" th:field="*{password}" autocomplete="current-password" required />
+
+            <p th:if="${error}" class="error" th:text="${error}"></p>
+
+            <button type="submit">Sign in</button>
+        </form>
+    </div>
+    <div th:if="${loginInfo == null}" class="error">
+        <p>Form error: Model not loaded. Check controller.</p>
+    </div>
+
+    <p><a href="/signup">Don't have an account? Sign up</a></p>
+</div>
+</body>
+</html>
